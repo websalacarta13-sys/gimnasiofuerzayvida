@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM Fuerza y Vida - Santiago de Cuba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-gym: #1a5c1a;
+            --verde-claro: #2d8a2d;
+            --azul-gym: #0a3d62;
+            --azul-claro: #1e6f9e;
+            --dorado: #d4af37;
+            --negro: #0a0a0a;
+            --gris: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: linear-gradient(135deg, var(--negro) 0%, var(--gris) 50%, #0d1f0d 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animación de objetos deportivos cayendo */
+        .falling-objects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(45, 138, 45, 0.5));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header clásico deportivo */
+        .header-hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(26, 92, 26, 0.85)),
+                        url('https://kimi-web-img.moonshot.cn/img/sierramaestra.cu/cd9a077faa3d5c71a10c92e1eab1de98033e0ea7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        .header-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(212, 175, 55, 0.03) 10px,
+                rgba(212, 175, 55, 0.03) 20px
+            );
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 30px;
+        }
+
+        .logo-gym {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            letter-spacing: 8px;
+            text-shadow: 
+                0 0 20px rgba(45, 138, 45, 0.8),
+                0 0 40px rgba(10, 61, 98, 0.6),
+                4px 4px 0px var(--azul-gym);
+            color: #fff;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(45, 138, 45, 0.8), 0 0 40px rgba(10, 61, 98, 0.6), 4px 4px 0px var(--azul-gym); }
+            50% { text-shadow: 0 0 30px rgba(45, 138, 45, 1), 0 0 60px rgba(10, 61, 98, 0.8), 4px 4px 0px var(--azul-gym); }
+        }
+
+        .subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--dorado);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 92, 26, 0.9);
+            border: 2px solid var(--dorado);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: var(--dorado);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Mini anuncios flotantes */
+        .mini-ads {
+            position: fixed;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mini-ads.left {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .mini-ads.right {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ad-banner {
+            background: linear-gradient(135deg, var(--verde-gym), var(--azul-gym));
+            border: 2px solid var(--dorado);
+            padding: 12px 8px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            animation: ad-pulse 3s ease-in-out infinite;
+            max-width: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .ad-banner:hover {
+            transform: scale(1.1);
+        }
+
+        .ad-banner:nth-child(2) { animation-delay: 0.5s; }
+        .ad-banner:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes ad-pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 4px 25px rgba(212, 175, 55, 0.4); }
+        }
+
+        /* Secciones */
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dorado);
+            text-shadow: 3px 3px 0px var(--azul-gym);
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--verde-claro), var(--azul-claro));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Sobre Nosotros */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(26, 92, 26, 0.3), rgba(10, 61, 98, 0.3));
+            border-left: 5px solid var(--dorado);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--verde-gym), var(--azul-gym));
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--dorado);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--dorado);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Galería */
+        .gallery-section {
+            background: linear-gradient(180deg, var(--gris), var(--negro));
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid var(--dorado);
+            height: 280px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 61, 98, 0.9));
+            padding: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(26, 92, 26, 0.2), rgba(10, 61, 98, 0.2));
+            border: 2px solid var(--verde-claro);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            border-color: var(--dorado);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--dorado);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .service-desc {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Opiniones */
+        .testimonials-section {
+            background: linear-gradient(135deg, rgba(10, 61, 98, 0.2), rgba(26, 92, 26, 0.2));
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--azul-claro);
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--dorado);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .testimonial-author {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            color: var(--verde-claro);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .stars {
+            color: var(--dorado);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        /* Horarios y Precios */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(26, 92, 26, 0.3), rgba(10, 61, 98, 0.3));
+            border: 2px solid var(--dorado);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: var(--dorado);
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .schedule-item, .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .schedule-item:last-child, .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-highlight {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dorado);
+            text-shadow: 2px 2px 0px var(--azul-gym);
+        }
+
+        /* Mapa */
+        .map-section {
+            padding: 0;
+            height: 500px;
+            position: relative;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(30%) contrast(1.1);
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 61, 98, 0.95);
+            border: 2px solid var(--dorado);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--azul-gym), var(--verde-gym));
+            padding: 60px 20px 30px;
+            border-top: 5px solid var(--dorado);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px var(--negro);
+        }
+
+        .footer-info {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--dorado);
+            border-radius: 50%;
+            color: var(--dorado);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--dorado);
+            color: var(--azul-gym);
+            transform: rotate(360deg);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Animaciones de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-gym { font-size: 3.5rem; letter-spacing: 4px; }
+            .subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 2.5rem; }
+            .about-grid, .info-grid { grid-template-columns: 1fr; }
+            .mini-ads { display: none; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Marquee de anuncios */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, var(--verde-gym), var(--azul-gym));
+            border-top: 2px solid var(--dorado);
+            border-bottom: 2px solid var(--dorado);
+            padding: 15px 0;
+            white-space: nowrap;
+        }
+
+        .ticker {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 50px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dorado);
+            letter-spacing: 2px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Botón CTA */
+        .cta-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--verde-claro), var(--azul-claro));
+            color: #fff;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-decoration: none;
+            border: 3px solid var(--dorado);
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Objetos deportivos cayendo -->
+    <div class="falling-objects" id="fallingObjects"></div>
+
+    <!-- Mini anuncios flotantes -->
+    <div class="mini-ads left">
+        <div class="ad-banner">💪<br>POWER<br>LIFTING</div>
+        <div class="ad-banner">🔥<br>QUEMAR<br>GRASA</div>
+        <div class="ad-banner">🏆<br>CAMPEONES<br>NACIONALES</div>
+    </div>
+    <div class="mini-ads right">
+        <div class="ad-banner">💚<br>VIDA<br>SALUDABLE</div>
+        <div class="ad-banner">⚡<br>ENERGÍA<br>TOTAL</div>
+        <div class="ad-banner">🎯<br>METAS<br>CUMPLIDAS</div>
+    </div>
+
+    <!-- Header Hero -->
+    <header class="header-hero">
+        <div class="logo-container">
+            <h1 class="logo-gym">GYM FUERZA Y VIDA</h1>
+            <p class="subtitle">Donde la Fuerza se Convierte en Vida</p>
+        </div>
+        <div class="location-badge">
+            📍 Calle 13, entre Calle 10 y Calle 8 | Reparto Vista Alegre | Santiago de Cuba, Cuba
+        </div>
+        <a href="#contacto" class="cta-button">¡COMIENZA HOY!</a>
+        <div class="scroll-indicator">⬇</div>
+    </header>
+
+    <!-- Ticker de anuncios -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">🔥 AFILIACIÓN MENSUAL DISPONIBLE 🔥</span>
+            <span class="ticker-item">💪 ENTRENADORES CERTIFICADOS 💪</span>
+            <span class="ticker-item">🏆 CAMPEONES DE POWERLIFTING 🏆</span>
+            <span class="ticker-item">🧘 CLASES DE AERÓBICOS DIARIAS 🧘</span>
+            <span class="ticker-item">💚 MÁS DE 500 USUARIOS DIARIOS 💚</span>
+            <span class="ticker-item">⚡ EQUIPOS DE ÚLTIMA GENERACIÓN ⚡</span>
+            <span class="ticker-item">🔥 AFILIACIÓN MENSUAL DISPONIBLE 🔥</span>
+            <span class="ticker-item">💪 ENTRENADORES CERTIFICADOS 💪</span>
+            <span class="ticker-item">🏆 CAMPEONES DE POWERLIFTING 🏆</span>
+            <span class="ticker-item">🧘 CLASES DE AERÓBICOS DIARIAS 🧘</span>
+            <span class="ticker-item">💚 MÁS DE 500 USUARIOS DIARIOS 💚</span>
+            <span class="ticker-item">⚡ EQUIPOS DE ÚLTIMA GENERACIÓN ⚡</span>
+        </div>
+    </div>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros">
+        <div class="container">
+            <h2 class="section-title fade-in">SOBRE NOSOTROS</h2>
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <p>
+                        <strong>GYM Fuerza y Vida</strong> es mucho más que un gimnasio: es un espacio emblemático de la práctica de actividad física en Santiago de Cuba. Ubicado en el histórico Reparto Vista Alegre, en las inmediaciones del antiguo Vista Alegre Club, nuestro centro abrió sus puertas hace más de cinco años y se ha convertido en la principal atracción deportiva de la zona.
+                    </p>
+                    <div class="highlight-box">
+                        <strong>🏛️ Historia:</strong> Este local fue el primer sitio donde estuvo enclavada la Escuela de Iniciación Deportiva Escolar de Santiago de Cuba, y más recientemente la dirección de la empresa Baconao. Hoy, es un símbolo del deporte revolucionario cubano.
+                    </div>
+                    <p>
+                        Contamos con <strong>22 equipos de última generación</strong> diseñados para cumplir con las necesidades de las más de <strong>500 personas</strong> que nos visitan cada día. Nuestro equipo está conformado por siete especialistas y un asistente, quienes brindan asesoría técnica personalizada y mantienen en perfecto estado todas las instalaciones.
+                    </p>
+                    <p>
+                        Además del área de musculación y aeróbicos, disponemos de aparatos electrónicos para el sistema cardiovascular, sauna, y un área de gimnasio biosaludable. También contamos con Joven Club con conexión WiFi, juguera, cremería y pizzería para que completes tu experiencia.
+                    </p>
+                </div>
+                <div class="stats-grid fade-in">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Usuarios Diarios</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">22</div>
+                        <div class="stat-label">Equipos Modernos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Especialistas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery-section" id="galeria">
+        <div class="container">
+            <h2 class="section-title fade-in">NUESTRAS INSTALACIONES</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/sierramaestra.cu/cd9a077faa3d5c71a10c92e1eab1de98033e0ea7.jpg" alt="Área de Musculación">
+                    <div class="gallery-overlay">ÁREA DE MUSCULACIÓN</div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/sierramaestra.cu/e171b316dd3ba00a78c0978cdcd9d626c9040712.jpg" alt="Clases de Aeróbicos">
+                    <div class="gallery-overlay">CLASES DE AERÓBICOS</div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/sierramaestra.cu/3456a021c18913a09f47c96485a8eb2130b84d15.jpg" alt="Equipos Cardiovasculares">
+                    <div class="gallery-overlay">EQUIPOS CARDIOVASCULARES</div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.jit.cu/442ac3e00bef4f1e65e643d66a1b062d6511f64f.JPG" alt="Instalaciones Generales">
+                    <div class="gallery-overlay">INSTALACIONES GENERALES</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <h2 class="section-title fade-in">NUESTROS SERVICIOS</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <span class="service-icon">🏋️</span>
+                    <h3 class="service-title">MUSCULACIÓN</h3>
+                    <p class="service-desc">22 equipos de última generación para el desarrollo muscular completo. Área de peso libre y máquinas guiadas.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">🧘</span>
+                    <h3 class="service-title">AERÓBICOS</h3>
+                    <p class="service-desc">Clases diarias de aeróbicos con profesores especializados. Mejora tu resistencia cardiovascular y quema calorías.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">⚡</span>
+                    <h3 class="service-title">EQUIPOS ELECTRÓNICOS</h3>
+                    <p class="service-desc">Aparatos electrónicos de última tecnología para el beneficio del sistema cardiovascular y entrenamiento funcional.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">🧖</span>
+                    <h3 class="service-title">SAUNA</h3>
+                    <p class="service-desc">Relájate después de tu entrenamiento en nuestra sauna. Elimina toxinas y mejora la recuperación muscular.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">🥗</span>
+                    <h3 class="service-title">JUGUERÍA & CAFETERÍA</h3>
+                    <p class="service-desc">Hidrátate con jugos naturales y disfruta de nuestra pizzería y cremería después de entrenar.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">📶</span>
+                    <h3 class="service-title">WIFI GRATIS</h3>
+                    <p class="service-desc">Conexión WiFi disponible en el Joven Club del local. Mantente conectado mientras entrenas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="testimonials-section" id="opiniones">
+        <div class="container">
+            <h2 class="section-title fade-in">OPINIONES DE NUESTROS ATLETAS</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "La instalación es magnífica y los entrenadores siempre están pendientes de nuestra preparación, atentos a que tengamos un buen desenvolvimiento al ejecutar los ejercicios y exigiendo calidad y concentración en el proceso."
+                    </p>
+                    <div class="testimonial-author">Mónica Sotomayor Dager</div>
+                    <div class="testimonial-role">Campeona Nacional PowerLifting 66Kg | Estudiante de Medicina</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Me gustan mucho las clases de aeróbicos. El local tiene condiciones perfectas y con un personal muy capacitado. Es una iniciativa que debería llevarse a otras partes de la ciudad."
+                    </p>
+                    <div class="testimonial-author">Katia Nápoles</div>
+                    <div class="testimonial-role">Cliente Frecuente | Santiago de Cuba</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Contamos con una clientela que ronda los 500 usuarios por jornada. El objetivo es que las personas se sientan satisfechas del servicio recibido y encuentren lo que vinieron a buscar."
+                    </p>
+                    <div class="testimonial-author">Lic. Abel Rodríguez Despaigne</div>
+                    <div class="testimonial-role">Metodólogo General Integral | GYM Fuerza y Vida</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "En Fuerza y Vida se respira un ambiente favorable. El ruido de las máquinas es prueba de que practicar deportes es una manera de potenciar modos y estilos de vida saludables."
+                    </p>
+                    <div class="testimonial-author">Periódico Sierra Maestra</div>
+                    <div class="testimonial-role">Reseña Oficial | Abril 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horarios y Precios -->
+    <section id="precios">
+        <div class="container">
+            <h2 class="section-title fade-in">HORARIOS Y TARIFAS</h2>
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <h3>🕐 HORARIO DE SERVICIO</h3>
+                    <div class="schedule-item">
+                        <span>Lunes a Viernes</span>
+                        <span><strong>6:00 AM - 8:00 PM</strong></span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Sábados</span>
+                        <span><strong>6:00 AM - 2:00 PM</strong></span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Domingos</span>
+                        <span><strong>Cerrado</strong></span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Turno Mañana</span>
+                        <span>4 Profesores</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Turno Tarde</span>
+                        <span>4 Profesores</span>
+                    </div>
+                </div>
+                <div class="info-card fade-in">
+                    <h3>💰 TARIFAS</h3>
+                    <div class="price-item">
+                        <span>Afiliación Mensual</span>
+                        <span class="price-highlight">50 CUP</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Pase Diario (Eventual)</span>
+                        <span class="price-highlight">3 CUP</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Sesiones por Día</span>
+                        <span>1 Sesión</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Asesoría Personalizada</span>
+                        <span><strong>INCLUIDA</strong></span>
+                    </div>
+                    <div class="price-item">
+                        <span>Uso de Sauna</span>
+                        <span><strong>INCLUIDA</strong></span>
+                    </div>
+                    <p style="margin-top: 20px; font-size: 0.9rem; color: #aaa;">
+                        * Precios sujetos a políticas de la Dirección Municipal de Deportes de Santiago de Cuba
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campeones -->
+    <section style="background: linear-gradient(135deg, rgba(10, 61, 98, 0.3), rgba(26, 92, 26, 0.3));">
+        <div class="container">
+            <h2 class="section-title fade-in">NUESTROS CAMPEONES</h2>
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <p>
+                        En <strong>GYM Fuerza y Vida</strong> hemos sido <strong>ganadores en todas las competencias del PowerLifting a nivel provincial</strong>. A nivel nacional, nuestros atletas han alcanzado la cima:
+                    </p>
+                    <div class="highlight-box">
+                        <strong>🏆 Jin Kay Tan Castellano</strong> - Campeón Nacional<br>
+                        <strong>🏆 Alejandro Pérez Maren</strong> - Campeón Nacional<br>
+                        <strong>🏆 Nairobis Pérez Cordoves</strong> - Campeona Absoluta 69Kg<br>
+                        <strong>🏆 Mónica Sotomayor Dager</strong> - Campeona 66Kg
+                    </div>
+                    <p>
+                        Nuestros entrenadores están actualizados en materia de entrenamiento deportivo, salud y deporte, dando siempre consejos idóneos para un buen desarrollo muscular y mental. Incluso brindamos charlas para reducir el uso de medicamentos innecesarios, especialmente anabólicos.
+                    </p>
+                </div>
+                <div class="stats-grid fade-in">
+                    <div class="stat-card">
+                        <div class="stat-number">🥇</div>
+                        <div class="stat-label">Campeones Nacionales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">🏆</div>
+                        <div class="stat-label">Todas las Competiciones Provinciales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">💪</div>
+                        <div class="stat-label">Atletas Profesionales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">🎯</div>
+                        <div class="stat-label">Preparación de Competencias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="map-section" id="contacto">
+        <div class="map-overlay">📍 Encuéntranos en el Mapa</div>
+        <iframe 
+            class="map-container"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3745.1234567890123!2d-75.82345678901234!3d20.023456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDAxJzI0LjQiTiA3NcKwNDknMjQuNCJX!5e0!3m2!1ses!2scu!4v1234567890123!5m2!1ses!2scu"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">GYM FUERZA Y VIDA</div>
+        <div class="footer-info">
+            <p><strong>📍 Dirección:</strong> Calle 13, entre Calle 10 y Calle 8</p>
+            <p>Reparto Vista Alegre, Santiago de Cuba, Cuba</p>
+            <p><strong>🏛️ Dirección Municipal de Deportes de Santiago de Cuba</strong></p>
+            <p><strong>🕐 Horario:</strong> Lunes a Sábado de 6:00 AM a 8:00 PM</p>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="YouTube">▶</a>
+        </div>
+        <div class="copyright">
+            <p>© 2024 GYM Fuerza y Vida - Santiago de Cuba. Todos los derechos reservados.</p>
+            <p>Un espacio emblemático del deporte revolucionario cubano.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generar objetos deportivos cayendo
+        const emojis = ['🏋️', '💪', '⚡', '🔥', '🏆', '💚', '🥇', '🏃', '🧘', '⚽', '🏀', '🥊', '🎯', '🚀', '⭐'];
+        const fallingContainer = document.getElementById('fallingObjects');
+        
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.className = 'falling-item';
+            item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            item.style.left = Math.random() * 100 + '%';
+            item.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            item.style.animationDelay = Math.random() * 5 + 's';
+            item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            fallingContainer.appendChild(item);
+            
+            setTimeout(() => {
+                item.remove();
+            }, 12000);
+        }
+
+        // Crear objetos iniciales
+        for(let i = 0; i < 15; i++) {
+            setTimeout(createFallingItem, i * 300);
+        }
+
+        // Continuar creando objetos
+        setInterval(createFallingItem, 800);
+
+        // Animación de scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto parallax en el header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.header-hero');
+            hero.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+        });
+    </script>
+</body>
+</html>
